@@ -1,0 +1,501 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 6547
+>>
+stream
+0.200025 w
+0 G
+0.06 0.09 0.16 rg
+0. 841.8899999999999864 595.2799999999999727 -95. re
+f
+BT
+/F2 18 Tf
+20.6999999999999993 TL
+1. g
+40. 803.8899999999999864 Td
+(VEYRIVO TECHNOLOGIES) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0.58 0.639 0.722 rg
+40. 785.8899999999999864 Td
+(System Architecture & Third-Party Services Specification Doc) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0.58 0.639 0.722 rg
+40. 769.8899999999999864 Td
+(Project: Veyrivo PersonalizeAI \(RecommendAI Engine\)) Tj
+ET
+0.97 0.98 0.99 rg
+0.89 0.91 0.94 RG
+44. 731.8899999999999864 m
+551.2799999999999727 731.8899999999999864 l
+553.4891389993231314 731.8899999999999864 555.2799999999999727 730.0991389993231451 555.2799999999999727 727.8899999999999864 c
+555.2799999999999727 680.8899999999999864 l
+555.2799999999999727 678.6808610006768276 553.070861000676814 676.8899999999999864 551.2799999999999727 676.8899999999999864 c
+44. 676.8899999999999864 l
+41.7908610006768271 676.8899999999999864 40. 679.0991389993231451 40. 680.8899999999999864 c
+40. 727.8899999999999864 l
+40. 730.0991389993231451 42.2091389993231729 731.8899999999999864 44. 731.8899999999999864 c
+h
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.278 0.333 0.412 rg
+55. 713.8899999999999864 Td
+(Lead Developer: Muhammad Hamza Qureshi) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.278 0.333 0.412 rg
+55. 697.8899999999999864 Td
+(Date: August 31, 2026) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.278 0.333 0.412 rg
+300. 713.8899999999999864 Td
+(Status: Production-Ready / Live) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.278 0.333 0.412 rg
+300. 697.8899999999999864 Td
+(GitHub: veyrivo-technologies/veyrivo-personalize-ai) Tj
+ET
+0.95 0.96 0.98 rg
+40. 668.8899999999999864 515.2799999999999727 -20. re
+f
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.09 0.165 rg
+48. 654.8899999999999864 Td
+(1. AI, VECTOR EMBEDDINGS & MACHINE LEARNING SERVICES) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 636.8899999999999864 Td
+(• OpenAI API \(text-embedding-3-small\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 623.8899999999999864 Td
+(Generates 1536-dimensional dense vector embeddings for product titles, catalogs, tags, and user search queries to power) Tj
+T* (semantic similarity matching.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 593.8899999999999864 Td
+(• Google Gemini API \(@google/genai SDK\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 580.8899999999999864 Td
+(Provides natural language recommendation explanations \('Why recommended to you?'\) and intelligent catalog metadata) Tj
+T* (enrichment.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 550.8899999999999864 Td
+(• In-House Recommendation Engine \(Custom Algorithms \(TypeScript\)\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 537.8899999999999864 Td
+(Real-time Collaborative Filtering \(User-User, Item-Item\), Content-Based filtering with TF-IDF, and dynamic hybrid ensemble) Tj
+T* (scoring.) Tj
+ET
+0.95 0.96 0.98 rg
+40. 519.8899999999999864 515.2799999999999727 -20. re
+f
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.09 0.165 rg
+48. 505.8899999999999864 Td
+(2. DATABASE, STORAGE & DATA MODELING) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 487.8899999999999864 Td
+(• PostgreSQL Database \(Relational Engine + pgvector\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 474.8899999999999864 Td
+(Multi-tenant relational database for user accounts, website tenant keys, catalog items, and indexed vector similarity search.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 455.8899999999999864 Td
+(• Prisma ORM \(@prisma/client v5\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 442.8899999999999864 Td
+(Type-safe database abstraction, automated schema migrations, database seeding, and query acceleration.) Tj
+ET
+0.95 0.96 0.98 rg
+40. 435.8899999999999864 515.2799999999999727 -20. re
+f
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.09 0.165 rg
+48. 421.8899999999999864 Td
+(3. CACHING, ASYNCHRONOUS QUEUES & INFRASTRUCTURE) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 403.8899999999999864 Td
+(• Redis In-Memory Store \(ioredis\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 390.8899999999999864 Td
+(Ultra-fast sub-10ms caching for top-K recommendations, popular item leaderboards, and active user session states.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 371.8899999999999864 Td
+(• BullMQ Task Queue \(bullmq \(Redis-backed\)\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 358.8899999999999864 Td
+(Asynchronous background job queue for heavy batch tasks: offline model retraining and catalog bulk embedding synchronization.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 339.8899999999999864 Td
+(• Express Backend Runtime \(Node.js / Express\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 326.8899999999999864 Td
+(RESTful API gateway with tenant authentication, CORS validation, and real-time interaction event stream ingestion.) Tj
+ET
+0.95 0.96 0.98 rg
+40. 319.8899999999999864 515.2799999999999727 -20. re
+f
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.09 0.165 rg
+48. 305.8899999999999864 Td
+(4. CLIENT-SIDE SDK & DATA VISUALIZATIONS) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 287.8899999999999864 Td
+(• Veyrivo JavaScript SDK \(sdk.js / sdk.ts\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 274.8899999999999864 Td
+(Lightweight embeddable JavaScript SDK for client e-commerce websites to automatically track events \(views, cart adds,) Tj
+T* (purchases\) and render recommendation carousels.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.161 0.231 rg
+50. 244.8899999999999864 Td
+(• Frontend & Analytics UI \(React 18 + Recharts + Tailwind CSS\)) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.455 0.545 rg
+62. 231.8899999999999864 Td
+(Interactive management dashboard with CTR tracking, Conversion Lift metrics, A/B testing distribution curves, and live real-time) Tj
+T* (recommendation simulation.) Tj
+ET
+0.89 0.91 0.94 RG
+40. 35. m
+555.2799999999999727 35. l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.58 0.639 0.722 rg
+40. 22. Td
+(Veyrivo Technologies • Confidential & Proprietary Document) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.58 0.639 0.722 rg
+335.2799999999999727 22. Td
+(Generated by Lead Developer: Muhammad Hamza Qureshi) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20260831074830-00'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000006751 00000 n 
+0000008568 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000006808 00000 n 
+0000006933 00000 n 
+0000007063 00000 n 
+0000007196 00000 n 
+0000007333 00000 n 
+0000007456 00000 n 
+0000007585 00000 n 
+0000007717 00000 n 
+0000007853 00000 n 
+0000007981 00000 n 
+0000008108 00000 n 
+0000008237 00000 n 
+0000008370 00000 n 
+0000008472 00000 n 
+0000008816 00000 n 
+0000008902 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <D4DDCF57450C113D1EDC5046EEA65452> <D4DDCF57450C113D1EDC5046EEA65452> ]
+>>
+startxref
+9006
+%%EOF
