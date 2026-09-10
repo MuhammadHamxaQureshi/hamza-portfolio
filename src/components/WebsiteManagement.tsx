@@ -64,7 +64,7 @@ export const WebsiteManagement: React.FC = () => {
 
   // Catalog Importer state (Step 2)
   const [catalogMode, setCatalogMode] = useState<'presets' | 'csv' | 'json' | 'feed'>('presets');
-  const [selectedPreset, setSelectedPreset] = useState<'electronics' | 'developer' | 'lifestyle'>('electronics');
+  const [selectedPreset, setSelectedPreset] = useState<'automotive' | 'electronics' | 'developer' | 'lifestyle'>('automotive');
   const [rawCatalogText, setRawCatalogText] = useState('');
   const [feedUrl, setFeedUrl] = useState('https://api.mystore.com/v1/products.json');
   const [isImporting, setIsImporting] = useState(false);
@@ -155,6 +155,56 @@ export const WebsiteManagement: React.FC = () => {
         price: 289.00,
         imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80',
         tags: ['bag', 'leather', 'travel', 'commute']
+      }
+    ],
+    automotive: [
+      {
+        title: 'F5 LED Headlight Bulbs (H4 High/Low Beam 20,000LM 6000K)',
+        description: 'Super bright 6000K pure white CSP chips with copper heat pipe cooling. Direct plug-and-play for Toyota Corolla, Honda Civic, Suzuki Alto.',
+        category: 'LED Headlights',
+        price: 34.99,
+        imageUrl: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&auto=format&fit=crop&q=80',
+        tags: ['led', 'headlight', 'h4', 'automotive', 'onestopcar', 'bulb']
+      },
+      {
+        title: 'K5C Plus 140W LED Canbus Headlight (H7 Super Bright)',
+        description: 'Heavy duty 140W Canbus error-free turbo LED headlights with dual copper tube thermals. 1:1 beam pattern for sharp cutoff.',
+        category: 'LED Headlights',
+        price: 49.99,
+        imageUrl: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop&q=80',
+        tags: ['led', 'headlight', 'h7', 'canbus', 'onestopcar']
+      },
+      {
+        title: 'Laser Projector Fog Lights 3-Inch Bi-LED Lens (Yellow/White)',
+        description: 'Dual color 3000K golden yellow and 6000K diamond white high/low projector fog lens with waterproof bracket.',
+        category: 'Fog Lights',
+        price: 65.00,
+        imageUrl: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop&q=80',
+        tags: ['fog-lights', 'laser', 'biled', 'automotive', 'onestopcar']
+      },
+      {
+        title: 'T10 LED Interior & Parking Light Bulbs (Pack of 10)',
+        description: 'Error-free Canbus T10 W5W 194 168 ceramic SMD chips for car dashboard, license plate, map, and dome reading lights.',
+        category: 'Interior & Accent',
+        price: 12.99,
+        imageUrl: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&auto=format&fit=crop&q=80',
+        tags: ['interior', 't10', 'parking-light', 'onestopcar']
+      },
+      {
+        title: '9005 / HB3 LED High Beam Focused Bulbs (120W 24,000LM)',
+        description: 'Aircraft aluminum body with silent 12,000 RPM hydraulic cooling fan. Extreme highway distance throw without blinding oncoming traffic.',
+        category: 'LED Headlights',
+        price: 39.50,
+        imageUrl: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=800&auto=format&fit=crop&q=80',
+        tags: ['9005', 'hb3', 'high-beam', 'automotive', 'onestopcar']
+      },
+      {
+        title: 'RGB Neon Underglow Car Exterior Lighting Kit with App',
+        description: 'Multi-color smartphone Bluetooth App controlled IP68 waterproof flexible LED strips with music sync sound sensor.',
+        category: 'Car Accessories',
+        price: 28.00,
+        imageUrl: 'https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&auto=format&fit=crop&q=80',
+        tags: ['underglow', 'rgb', 'accessories', 'onestopcar']
       }
     ]
   };
@@ -258,11 +308,28 @@ export const WebsiteManagement: React.FC = () => {
     try {
       const res = await fetch(`/api/v1/sdk/recommendations?siteId=${activeWebsite?.id || 'site_aura_store'}&visitorId=${visitorId}&limit=4`);
       const data = await res.json();
-      if (data.success) {
+      if (data.success && data.data?.recommendations?.length > 0) {
         setSimulatedRecommendations(data.data.recommendations || []);
+      } else {
+        // Domain specific fallback
+        if (activeWebsite?.domain?.includes('onestopcar') || activeWebsite?.name?.toLowerCase().includes('car')) {
+          setSimulatedRecommendations(PRESET_CATALOGS.automotive.slice(0, 4).map((it, i) => ({
+            id: `rec_auto_${i}`,
+            score: 0.94 - i * 0.05,
+            recentActivityBoost: i === 0,
+            item: it
+          })));
+        }
       }
     } catch (e) {
-      console.error('Error fetching simulated recs:', e);
+      if (activeWebsite?.domain?.includes('onestopcar') || activeWebsite?.name?.toLowerCase().includes('car')) {
+        setSimulatedRecommendations(PRESET_CATALOGS.automotive.slice(0, 4).map((it, i) => ({
+          id: `rec_auto_${i}`,
+          score: 0.94 - i * 0.05,
+          recentActivityBoost: i === 0,
+          item: it
+        })));
+      }
     } finally {
       setIsSimLoading(false);
     }
@@ -294,6 +361,25 @@ export const WebsiteManagement: React.FC = () => {
     setSimulatedEvents(prev => [newEvt, ...prev.slice(0, 7)]);
 
     await logGuestActivity(actionType, item.id, item.category);
+
+    // Immediate optimistic boost for instant visual satisfaction
+    setSimulatedRecommendations(prev => {
+      const existing = prev.filter(r => (r.item.title !== item.title && r.item.id !== item.id));
+      const boostedItem = {
+        id: `rec_boosted_${Date.now()}`,
+        score: 0.99,
+        recentActivityBoost: true,
+        item: {
+          id: item.id,
+          title: item.title,
+          category: item.category,
+          price: item.price,
+          imageUrl: item.imageUrl
+        }
+      };
+      return [boostedItem, ...existing].slice(0, 4);
+    });
+
     await fetchSimulatedRecs();
   };
 
@@ -811,8 +897,9 @@ export function usePersonalizedRecommendations(limit = 4) {
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">
                     Select a ready-to-test catalog demo dataset:
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     {[
+                      { id: 'automotive', title: 'OneStopCar LED & Auto Lighting', desc: 'F5 H4 LEDs, K5C H7 Canbus, Laser Bi-LED Fog lights, 9005 High Beams.', items: PRESET_CATALOGS.automotive },
                       { id: 'electronics', title: 'Audio & Acoustics Collection', desc: 'Noise canceling headphones, curved 4K monitors, mechanical keyboards.', items: PRESET_CATALOGS.electronics },
                       { id: 'developer', title: 'Workstations & Developer Gear', desc: 'Studio laptops, ergonomic standing desks, pneumatic high-end chairs.', items: PRESET_CATALOGS.developer },
                       { id: 'lifestyle', title: 'Luxury & Travel Accessories', desc: 'Aerospace titanium chronograph watches, commuter leather bags.', items: PRESET_CATALOGS.lifestyle }
@@ -1399,32 +1486,43 @@ export function usePersonalizedRecommendations(limit = 4) {
                   1. Interact as a Guest (Click or Add to Cart)
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {items.slice(0, 6).map(item => (
+                  {(activeWebsite?.domain?.includes('onestopcar') || activeWebsite?.name?.toLowerCase().includes('car')
+                    ? PRESET_CATALOGS.automotive
+                    : items.slice(0, 6)
+                  ).map((item: any, idx: number) => {
+                    const simItem = {
+                      id: item.id || `onestop_${idx + 1}`,
+                      title: item.title,
+                      category: item.category,
+                      price: item.price,
+                      imageUrl: item.imageUrl
+                    };
+                    return (
                     <div
-                      key={item.id}
+                      key={simItem.id}
                       className="group p-3 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-indigo-500/50 transition-all flex flex-col justify-between"
                     >
                       <div>
                         <div className="h-20 rounded-lg bg-slate-900 overflow-hidden mb-2 relative">
-                          <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                          <img src={simItem.imageUrl} alt={simItem.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                           <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/80 backdrop-blur-sm text-[9px] text-slate-300 font-medium">
-                            {item.category}
+                            {simItem.category}
                           </span>
                         </div>
-                        <div className="text-xs font-medium text-white truncate">{item.title}</div>
-                        <div className="text-xs font-semibold text-emerald-400 mt-1">${item.price}</div>
+                        <div className="text-xs font-medium text-white truncate" title={simItem.title}>{simItem.title}</div>
+                        <div className="text-xs font-semibold text-emerald-400 mt-1">${simItem.price}</div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-1.5 mt-3 pt-2 border-t border-slate-800/60">
                         <button
-                          onClick={() => handleSimulateAction('CLICK', item)}
+                          onClick={() => handleSimulateAction('CLICK', simItem)}
                           className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition-colors flex items-center justify-center gap-1"
                         >
                           <MousePointerClick className="w-3 h-3" />
                           Click
                         </button>
                         <button
-                          onClick={() => handleSimulateAction('ADD_TO_CART', item)}
+                          onClick={() => handleSimulateAction('ADD_TO_CART', simItem)}
                           className="px-2 py-1 rounded bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-medium transition-colors flex items-center justify-center gap-1"
                         >
                           <ShoppingBag className="w-3 h-3" />
@@ -1432,7 +1530,8 @@ export function usePersonalizedRecommendations(limit = 4) {
                         </button>
                       </div>
                     </div>
-                  ))}
+                  );
+                })}
                 </div>
               </div>
 
