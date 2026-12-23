@@ -17,7 +17,7 @@ export const personalInfo: PersonalInfo = {
   location: 'Abbottabad, Pakistan',
   email: 'iamhamxaqureshi@gmail.com',
   phone: '03324454542',
-  linkedin: 'https://www.linkedin.com/in/muhammad-hamza-7518a533',
+  linkedin: 'https://www.linkedin.com/in/muhammad-hamza-7518a5335',
   github: 'https://github.com/MuhammadHamxaQureshi',
   tagline: 'Building scalable software. Exploring intelligent systems. Solving real-world problems.',
   intro:
