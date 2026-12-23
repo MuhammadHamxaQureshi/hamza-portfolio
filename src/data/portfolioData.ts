@@ -15,7 +15,7 @@ export const personalInfo: PersonalInfo = {
   title: 'Software Engineer | Full-Stack Developer | AI Enthusiast',
   coreTech: ['React.js', 'Node.js', 'PostgreSQL', 'REST APIs', 'AI/ML'],
   location: 'Abbottabad, Pakistan',
-  email: 'iamhamxaqureshi@gmail.com',
+  email: 'iamhamxaqureshii@gmail.com',
   phone: '03324454542',
   linkedin: 'https://www.linkedin.com/in/muhammad-hamza-7518a5335',
   github: 'https://github.com/MuhammadHamxaQureshi',
