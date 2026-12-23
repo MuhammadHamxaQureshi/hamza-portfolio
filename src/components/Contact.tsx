@@ -77,7 +77,7 @@ export const Contact: React.FC = () => {
         type: 'notice',
         title: 'Form Validation Successful',
         message:
-          'Your input passed all validation checks! As this is currently a static frontend deployment, you can directly reach Muhammad Hamza at iamhamxaqureshi@gmail.com or connect via LinkedIn. This form is pre-configured for integration with EmailJS / Formspree / Resend.',
+          'Your input passed all validation checks! As this is currently a static frontend deployment, you can directly reach Muhammad Hamza at iamhamxaqureshii@gmail.com or connect via LinkedIn. This form is pre-configured for integration with EmailJS / Formspree / Resend.',
       });
     }, 600);
   };
